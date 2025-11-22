@@ -1,15 +1,17 @@
-/* iOS 18 Color Variables */
+/* iOS 18 Dark Theme Color Variables */
 :root {
-    --ios-bg: #f2f2f7;
-    --ios-surface: #ffffff;
-    --ios-primary: #007aff;
-    --ios-secondary: #5856d6;
-    --ios-text-primary: #000000;
-    --ios-text-secondary: #8e8e93;
-    --ios-separator: #c6c6c8;
-    --ios-tab-active: #007aff;
-    --ios-tab-inactive: #8e8e93;
-    --ios-shadow: rgba(0, 0, 0, 0.1);
+    --ios-bg: #000000;
+    --ios-surface: #1c1c1e;
+    --ios-surface-secondary: #2c2c2e;
+    --ios-primary: #0a84ff;
+    --ios-secondary: #5e5ce6;
+    --ios-text-primary: #ffffff;
+    --ios-text-secondary: #98989d;
+    --ios-separator: #38383a;
+    --ios-tab-active: #0a84ff;
+    --ios-tab-inactive: #98989d;
+    --ios-shadow: rgba(0, 0, 0, 0.3);
+    --ios-tab-bar-bg: rgba(28, 28, 30, 0.8);
 }
 
 * {
@@ -31,7 +33,9 @@ body {
     max-width: 100%;
     min-height: 100vh;
     background-color: var(--ios-bg);
-    padding-bottom: 20px;
+    padding-bottom: 90px; /* Место для нижней панели вкладок */
+    display: flex;
+    flex-direction: column;
 }
 
 /* Header */
@@ -43,8 +47,8 @@ body {
     position: sticky;
     top: 0;
     z-index: 100;
-    backdrop-filter: blur(20px);
-    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(30px) saturate(180%);
+    background-color: rgba(28, 28, 30, 0.8);
 }
 
 .header h1 {
@@ -54,47 +58,74 @@ body {
     letter-spacing: -0.41px;
 }
 
-/* Tabs */
-.tabs {
+/* Tabs Bottom Bar */
+.tabs-bottom {
     display: flex;
-    background-color: var(--ios-surface);
-    border-bottom: 0.5px solid var(--ios-separator);
-    padding: 0 20px;
-    gap: 32px;
+    justify-content: space-around;
+    align-items: center;
+    background-color: var(--ios-tab-bar-bg);
+    backdrop-filter: blur(30px) saturate(180%);
+    border-top: 0.5px solid var(--ios-separator);
+    padding: 8px 0;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    min-height: 70px;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
 }
 
 .tab-button {
     background: none;
     border: none;
-    padding: 12px 0;
-    font-size: 15px;
+    padding: 8px 16px;
+    font-size: 10px;
     font-weight: 500;
     color: var(--ios-tab-inactive);
     cursor: pointer;
     position: relative;
-    transition: color 0.2s ease;
+    transition: all 0.2s ease;
     font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+    border-radius: 10px;
+}
+
+.tab-button:active {
+    background-color: rgba(255, 255, 255, 0.1);
 }
 
 .tab-button.active {
     color: var(--ios-tab-active);
 }
 
-.tab-button.active::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background-color: var(--ios-tab-active);
-    border-radius: 2px 2px 0 0;
+.tab-icon {
+    font-size: 24px;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+
+.tab-button.active .tab-icon {
+    transform: scale(1.1);
+}
+
+.tab-label {
+    font-size: 10px;
+    letter-spacing: 0.1px;
+    white-space: nowrap;
 }
 
 /* Tab Content */
 .tab-content {
     display: none;
     animation: fadeIn 0.3s ease;
+    flex: 1;
 }
 
 .tab-content.active {
@@ -120,6 +151,7 @@ body {
     border-radius: 16px;
     box-shadow: 0 2px 8px var(--ios-shadow);
     text-align: center;
+    border: 0.5px solid var(--ios-separator);
 }
 
 .avatar-container {
@@ -132,7 +164,7 @@ body {
     border-radius: 50%;
     object-fit: cover;
     border: 3px solid var(--ios-separator);
-    background-color: var(--ios-bg);
+    background-color: var(--ios-surface-secondary);
 }
 
 .profile-info {
@@ -160,6 +192,7 @@ body {
     border-radius: 16px;
     overflow: hidden;
     box-shadow: 0 2px 8px var(--ios-shadow);
+    border: 0.5px solid var(--ios-separator);
 }
 
 .detail-item {
@@ -176,7 +209,7 @@ body {
 }
 
 .detail-item:active {
-    background-color: var(--ios-bg);
+    background-color: var(--ios-surface-secondary);
 }
 
 .detail-label {
@@ -229,10 +262,16 @@ body {
     .container {
         padding-left: max(16px, env(safe-area-inset-left));
         padding-right: max(16px, env(safe-area-inset-right));
+        padding-bottom: max(90px, calc(90px + env(safe-area-inset-bottom)));
     }
     
     .header {
         padding-top: max(16px, env(safe-area-inset-top));
+    }
+    
+    .tabs-bottom {
+        padding-bottom: max(8px, calc(8px + env(safe-area-inset-bottom)));
+        min-height: max(70px, calc(70px + env(safe-area-inset-bottom)));
     }
 }
 

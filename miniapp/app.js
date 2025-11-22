@@ -5,9 +5,10 @@ const tg = window.Telegram.WebApp;
 tg.ready();
 tg.expand();
 
-// Устанавливаем цветовую схему
-tg.setHeaderColor('#ffffff');
-tg.setBackgroundColor('#f2f2f7');
+// Устанавливаем темную цветовую схему iOS 18
+tg.setHeaderColor('#1c1c1e');
+tg.setBackgroundColor('#000000');
+tg.enableClosingConfirmation();
 
 // Получаем данные пользователя
 const user = tg.initDataUnsafe?.user || {};

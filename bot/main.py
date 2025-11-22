@@ -61,9 +61,6 @@ async def cmd_start(message: Message):
 
 async def on_startup(bot: Bot) -> None:
     """Инициализация при запуске"""
-    # Инициализируем базу данных
-    await init_db()
-    
     # Если установлен WEBHOOK_URL, настраиваем вебхук
     if WEBHOOK_URL:
         webhook_url = f"{WEBHOOK_URL}{WEBHOOK_PATH}"
@@ -83,8 +80,10 @@ async def on_shutdown(bot: Bot) -> None:
     await bot.session.close()
 
 
-async def main():
+def main():
     """Главная функция для запуска бота"""
+    import asyncio
+    
     # Регистрируем обработчики
     dp.startup.register(on_startup)
     dp.shutdown.register(on_shutdown)
@@ -93,6 +92,13 @@ async def main():
     if WEBHOOK_URL:
         # Создаем aiohttp приложение
         app = web.Application()
+        
+        # Инициализируем БД при старте приложения через startup hook
+        async def init_db_on_startup(app):
+            await init_db()
+            logger.info("База данных инициализирована")
+        
+        app.on_startup.append(init_db_on_startup)
         
         # Настраиваем обработчик вебхука
         webhook_requests_handler = SimpleRequestHandler(
@@ -107,13 +113,33 @@ async def main():
         
         # Запускаем сервер
         port = int(os.getenv("PORT", 8000))
-        web.run_app(app, host="0.0.0.0", port=port)
+        logger.info(f"Запуск веб-сервера на порту {port}")
+        
+        # Используем AppRunner для правильного запуска без конфликтов event loop
+        runner = web.AppRunner(app, access_log=None)
+        loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(loop)
+        
+        try:
+            loop.run_until_complete(runner.setup())
+            site = web.TCPSite(runner, "0.0.0.0", port)
+            loop.run_until_complete(site.start())
+            logger.info(f"Сервер запущен на порту {port}")
+            loop.run_forever()
+        except (KeyboardInterrupt, SystemExit):
+            logger.info("Остановка сервера...")
+        finally:
+            loop.run_until_complete(runner.cleanup())
+            loop.close()
     else:
         # Используем polling
-        await dp.start_polling(bot, allowed_updates=dp.resolve_used_update_types())
+        async def polling_main():
+            await init_db()
+            await dp.start_polling(bot, allowed_updates=dp.resolve_used_update_types())
+        
+        asyncio.run(polling_main())
 
 
 if __name__ == "__main__":
-    import asyncio
-    asyncio.run(main())
+    main()
 
