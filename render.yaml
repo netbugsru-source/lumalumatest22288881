@@ -1,0 +1,29 @@
+services:
+  # Telegram Bot Service
+  - type: web
+    name: telegram-bot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot/main.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: RENDER_EXTERNAL_URL
+        fromService:
+          name: telegram-bot
+          type: web
+          property: host
+      - key: MINI_APP_URL
+        value: https://miniapp.onrender.com/index.html
+      - key: PORT
+        value: 8000
+      - key: DB_PATH
+        value: user.db
+
+  # Mini App Static Site
+  - type: web
+    name: miniapp
+    env: static
+    buildCommand: echo "No build needed"
+    staticPublishPath: miniapp
+

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Мой аккаунт</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Заголовок -->
+        <header class="header">
+            <h1>Мой аккаунт</h1>
+        </header>
+
+        <!-- Вкладки -->
+        <div class="tabs">
+            <button class="tab-button active" data-tab="general">Общее</button>
+            <button class="tab-button" data-tab="details">Подробно</button>
+        </div>
+
+        <!-- Контент вкладки "Общее" -->
+        <div class="tab-content active" id="general-tab">
+            <div class="profile-card">
+                <div class="avatar-container">
+                    <img id="avatar" src="" alt="Avatar" class="avatar">
+                </div>
+                <div class="profile-info">
+                    <h2 id="full-name" class="name">Загрузка...</h2>
+                    <p id="username" class="username">@username</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Контент вкладки "Подробно" -->
+        <div class="tab-content" id="details-tab">
+            <div class="details-list">
+                <div class="detail-item">
+                    <span class="detail-label">User ID</span>
+                    <span class="detail-value" id="user-id">—</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Telegram Premium</span>
+                    <span class="detail-value" id="premium">—</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Язык интерфейса</span>
+                    <span class="detail-value" id="language">—</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Платформа</span>
+                    <span class="detail-value" id="platform">—</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Версия приложения</span>
+                    <span class="detail-value" id="app-version">—</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
