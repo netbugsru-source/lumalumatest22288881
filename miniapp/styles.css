@@ -1,0 +1,277 @@
+/* iOS 18 Dark Theme Color Variables */
+:root {
+    --ios-bg: #000000;
+    --ios-surface: #1c1c1e;
+    --ios-surface-secondary: #2c2c2e;
+    --ios-primary: #0a84ff;
+    --ios-secondary: #5e5ce6;
+    --ios-text-primary: #ffffff;
+    --ios-text-secondary: #98989d;
+    --ios-separator: #38383a;
+    --ios-tab-active: #0a84ff;
+    --ios-tab-inactive: #98989d;
+    --ios-shadow: rgba(0, 0, 0, 0.3);
+    --ios-tab-bar-bg: rgba(28, 28, 30, 0.8);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--ios-bg);
+    color: var(--ios-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 100%;
+    min-height: 100vh;
+    background-color: var(--ios-bg);
+    padding-bottom: 90px; /* Место для нижней панели вкладок */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.header {
+    background-color: var(--ios-surface);
+    padding: 16px 20px;
+    text-align: center;
+    border-bottom: 0.5px solid var(--ios-separator);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(30px) saturate(180%);
+    background-color: rgba(28, 28, 30, 0.8);
+}
+
+.header h1 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ios-text-primary);
+    letter-spacing: -0.41px;
+}
+
+/* Tabs Bottom Bar */
+.tabs-bottom {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: var(--ios-tab-bar-bg);
+    backdrop-filter: blur(30px) saturate(180%);
+    border-top: 0.5px solid var(--ios-separator);
+    padding: 8px 0;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    min-height: 70px;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.tab-button {
+    background: none;
+    border: none;
+    padding: 8px 16px;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--ios-tab-inactive);
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+    border-radius: 10px;
+}
+
+.tab-button:active {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.tab-button.active {
+    color: var(--ios-tab-active);
+}
+
+.tab-icon {
+    font-size: 24px;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+
+.tab-button.active .tab-icon {
+    transform: scale(1.1);
+}
+
+.tab-label {
+    font-size: 10px;
+    letter-spacing: 0.1px;
+    white-space: nowrap;
+}
+
+/* Tab Content */
+.tab-content {
+    display: none;
+    animation: fadeIn 0.3s ease;
+    flex: 1;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Profile Card */
+.profile-card {
+    background-color: var(--ios-surface);
+    margin: 20px;
+    padding: 32px 20px;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px var(--ios-shadow);
+    text-align: center;
+    border: 0.5px solid var(--ios-separator);
+}
+
+.avatar-container {
+    margin-bottom: 16px;
+}
+
+.avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--ios-separator);
+    background-color: var(--ios-surface-secondary);
+}
+
+.profile-info {
+    margin-top: 16px;
+}
+
+.name {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ios-text-primary);
+    margin-bottom: 4px;
+    letter-spacing: -0.5px;
+}
+
+.username {
+    font-size: 15px;
+    color: var(--ios-text-secondary);
+    font-weight: 400;
+}
+
+/* Details List */
+.details-list {
+    background-color: var(--ios-surface);
+    margin: 20px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px var(--ios-shadow);
+    border: 0.5px solid var(--ios-separator);
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 0.5px solid var(--ios-separator);
+    transition: background-color 0.2s ease;
+}
+
+.detail-item:last-child {
+    border-bottom: none;
+}
+
+.detail-item:active {
+    background-color: var(--ios-surface-secondary);
+}
+
+.detail-label {
+    font-size: 15px;
+    color: var(--ios-text-primary);
+    font-weight: 400;
+}
+
+.detail-value {
+    font-size: 15px;
+    color: var(--ios-text-secondary);
+    font-weight: 400;
+    text-align: right;
+    max-width: 60%;
+    word-break: break-word;
+}
+
+/* Premium Badge */
+.premium-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 375px) {
+    .profile-card {
+        margin: 16px;
+        padding: 24px 16px;
+    }
+    
+    .details-list {
+        margin: 16px;
+    }
+    
+    .avatar {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+/* Safe area for iOS */
+@supports (padding: max(0px)) {
+    .container {
+        padding-left: max(16px, env(safe-area-inset-left));
+        padding-right: max(16px, env(safe-area-inset-right));
+        padding-bottom: max(90px, calc(90px + env(safe-area-inset-bottom)));
+    }
+    
+    .header {
+        padding-top: max(16px, env(safe-area-inset-top));
+    }
+    
+    .tabs-bottom {
+        padding-bottom: max(8px, calc(8px + env(safe-area-inset-bottom)));
+        min-height: max(70px, calc(70px + env(safe-area-inset-bottom)));
+    }
+}
+
