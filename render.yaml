@@ -1,0 +1,39 @@
+services:
+  # Telegram Bot Service
+  - type: web
+    name: proizvodstvo-bot
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot/main.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: WEBHOOK_HOST
+        fromService:
+          type: web
+          name: proizvodstvo-bot
+          property: host
+      - key: MINIAPP_URL
+        fromService:
+          type: web
+          name: proizvodstvo-miniapp
+          property: host
+      - key: PYTHON_VERSION
+        value: 3.11.0
+    healthCheckPath: /health
+
+  # Mini App Static Site
+  - type: web
+    name: proizvodstvo-miniapp
+    env: static
+    plan: free
+    buildCommand: cd miniapp && npm install && npm run build
+    staticPublishPath: miniapp/dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: proizvodstvo-bot
+          property: host
+
